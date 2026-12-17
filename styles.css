@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap');
+:root{--night:#07182e;--red:#c92f3d;--gold:#f2c14e;--green:#174c3c;--snow:#fffdf7}
+*{box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden}body{margin:0;color:white;background:var(--night);font-family:"DM Sans",sans-serif}
+.snow{position:fixed;z-index:25;inset:-120px 0 0;pointer-events:none;background-image:url("snowflakes.svg"),url("snowflakes.svg");background-size:280px 280px,190px 190px;background-position:0 0,95px 40px;opacity:.48;animation:snow 18s linear infinite}@keyframes snow{to{transform:translateY(140px)}}
+header{position:absolute;z-index:30;top:0;left:0;right:0;height:76px;display:flex;align-items:center;justify-content:space-between;padding:8px 3vw;background:rgba(5,18,38,.92);border-bottom:3px solid var(--gold)}.brand strong,.brand span{display:block}.brand strong{font:700 18px "Libre Baskerville"}.brand span{font-size:10px;color:#b9c8d7;margin-top:3px}
+nav{display:flex;height:48px;border:1px solid rgba(242,193,78,.7)}nav button{min-width:120px;border:0;border-right:1px solid rgba(242,193,78,.45);background:transparent;color:white;text-transform:uppercase;font-size:11px;font-weight:700;cursor:pointer}nav button:last-child{border-right:0}nav button b{color:var(--gold);margin-right:8px}nav button.active{background:var(--red)}nav button.active b{color:white}
+main{width:100%;height:100%}.page{display:none;position:absolute;inset:76px 0 0;overflow:hidden;background-position:center;background-size:cover}.page.active{display:block;animation:pageIn .55s ease}@keyframes pageIn{from{opacity:0;transform:scale(.985)}}
+.crew,.roadmap,.tower{background-image:linear-gradient(90deg,rgba(3,38,72,.62),rgba(3,38,72,.18)),url("christmas-blue.png")}
+.page-copy{position:absolute;left:5%;top:7%;text-shadow:0 3px 16px rgba(0,0,0,.55)}.kicker{margin:0 0 5px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.page-copy h1{margin:0;font:400 clamp(44px,5vw,72px)/.95 "Libre Baskerville";letter-spacing:-.04em}.tag{margin:13px 0 0;padding:7px 12px;width:max-content;background:rgba(7,24,46,.78);font:italic 18px "Libre Baskerville"}
+.story-orbs{position:absolute;right:5%;top:8%;display:flex;gap:12px}.story-orbs button{width:112px;height:112px;border:2px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(7,24,46,.72);color:white;text-align:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.2s}.story-orbs button:nth-child(2){transform:translateY(45px)}.story-orbs button:nth-child(3){transform:translateY(90px)}.story-orbs button:hover{transform:translateY(-5px) scale(1.05);border-color:var(--gold)}.story-orbs button:nth-child(2):hover{transform:translateY(40px) scale(1.05)}.story-orbs button:nth-child(3):hover{transform:translateY(85px) scale(1.05)}.story-orbs span,.story-orbs strong{display:block}.story-orbs span{color:var(--gold);font:400 18px "Libre Baskerville"}.story-orbs strong{font-size:12px;margin-top:5px}
+.gifts{position:absolute;z-index:5;left:4%;bottom:3%;display:flex;gap:30px;align-items:flex-end}.gift{position:relative;width:104px;height:88px;border:3px solid rgba(255,255,255,.75);background:var(--red);color:white;cursor:pointer;padding:0;box-shadow:0 14px 24px rgba(0,0,0,.28);transition:.25s}.gift:nth-child(2){background:var(--green);width:118px;height:78px}.gift:nth-child(3){background:#3d78a8;width:96px;height:98px}.gift::before{content:"";position:absolute;left:42%;top:-3px;width:16%;height:103%;background:var(--gold)}.gift::after{content:"";position:absolute;left:-3px;right:-3px;top:30%;height:15%;background:var(--gold)}.gift i{position:absolute;z-index:3;left:-12px;right:-12px;top:-28px;height:29px;background:var(--red);border:3px solid rgba(255,255,255,.75);transform-origin:bottom center}.gift:nth-child(2) i{background:var(--green)}.gift:nth-child(3) i{background:#3d78a8}.gift.open i{transform:rotate(-58deg) translate(-20px,-12px)}.gift span{position:absolute;z-index:4;bottom:-22px;width:100%;left:0;font-size:10px;text-transform:uppercase;font-weight:700;text-shadow:0 2px 5px #000}
+.tower .gifts{left:57%;bottom:4%}.tower .santa-ai{position:absolute;right:3%;bottom:0;width:51%;height:90%;display:flex;align-items:flex-end;justify-content:center}.santa-ai img{height:82%;max-width:54%;object-fit:contain;filter:drop-shadow(0 18px 20px rgba(0,0,0,.35))}.ai-console{width:47%;height:62%;margin:0 0 13% 10px;padding:14px;background:rgba(5,18,38,.9);border:2px solid var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.35)}.ai-title{font:700 13px "Libre Baskerville";color:var(--gold)}.ai-title span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#69c7a7;box-shadow:0 0 8px #69c7a7}#aiMessages{height:calc(100% - 74px);padding:12px 4px;font-size:12px;overflow:hidden}#aiForm{height:38px;display:flex;border:1px solid rgba(255,255,255,.3)}#aiInput{flex:1;min-width:0;border:0;padding:8px;background:rgba(255,255,255,.08);color:white}#aiForm button{width:42px;border:0;background:var(--gold);color:var(--night);cursor:pointer}
+.crew-grid{position:absolute;left:5%;right:5%;bottom:8%;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.crew-card{height:190px;border:2px solid rgba(255,255,255,.7);background:rgba(7,24,46,.82);color:white;cursor:pointer}.crew-card span{display:block;color:var(--gold);font:400 30px "Libre Baskerville"}.crew-card strong,.crew-card small{display:block}.crew-card strong{font:400 20px "Libre Baskerville";margin:28px 10px 8px}.crew-card small{color:#d3dde7}.journey-map{position:absolute;left:3%;right:3%;top:24%;bottom:3%;display:grid;grid-template-columns:450px 150px minmax(160px,1fr);gap:18px;align-items:center}
+.journey-line{position:absolute;left:2%;right:2%;top:50%;height:3px;background:linear-gradient(90deg,var(--gold),rgba(242,193,78,.45),var(--gold));box-shadow:0 0 12px rgba(242,193,78,.5)}
+.journey-phase{position:relative;z-index:2;height:82%;min-height:310px;border:1px solid rgba(255,255,255,.28);background:rgba(5,24,48,.9);box-shadow:0 18px 40px rgba(0,0,0,.32)}
+.journey-phase.past{padding:18px 16px 14px}
+.journey-phase.present{height:62%;min-height:220px;display:grid;place-items:center;border-radius:120px 120px 28px 28px;border-color:rgba(242,193,78,.75)}
+.journey-phase.future{padding:18px 16px 14px}
+.phase-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(242,193,78,.45);padding-bottom:10px}
+.phase-heading span{color:var(--gold);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.18em}
+.phase-heading strong{font:400 20px "Libre Baskerville";text-align:right}
+.journey-stops{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+.journey-stops li{display:grid;grid-template-columns:32px 1fr;gap:9px;align-items:center;min-height:34px;padding:4px 8px;border-left:2px solid var(--gold);background:rgba(255,255,255,.07)}
+.journey-stops li b{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--night);font-size:10px}
+.journey-stops li span{font-size:12px;line-height:1.18}
+.present-marker{display:flex;flex-direction:column;align-items:center;text-align:center;padding:15px}
+.present-marker i{width:42px;height:42px;border-radius:50%;background:var(--red);border:8px solid rgba(242,193,78,.25);box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(242,193,78,.7)}
+.present-marker b{margin-top:16px;color:var(--gold);font:400 18px "Libre Baskerville"}
+.present-marker small{margin-top:5px;color:#d6e0ea}
+.journey-phase.future .journey-stops{margin-top:42px}
+.journey-phase.future .journey-stops li{min-height:58px}
+dialog{border:3px solid var(--gold);background:#fffaf0;color:#07182e;padding:30px;text-align:center}dialog::backdrop{background:rgba(2,8,18,.78)}dialog .close{position:absolute;right:8px;top:4px;border:0;background:transparent;font-size:26px;cursor:pointer}.coupon{min-width:280px;padding:30px 20px;border:3px dashed var(--red);font:700 12px "DM Sans";letter-spacing:.14em}.coupon strong{display:block;margin:8px 0;color:var(--red);font:400 46px "Libre Baskerville";letter-spacing:0}.coupon small{display:block;color:#174c3c;font-size:14px}#storyDialog{text-align:left;max-width:520px}#storyDialog h2{font:400 40px "Libre Baskerville"}
+@media(max-width:900px),(orientation:portrait){header{height:68px;padding:6px 2vw}.brand span{display:none}.brand strong{font-size:14px}nav button{min-width:90px;height:44px;font-size:9px}.page{inset:68px 0 0}.story-orbs{right:3%;top:5%;gap:6px}.story-orbs button{width:82px;height:82px}.story-orbs button:nth-child(2){transform:translateY(30px)}.story-orbs button:nth-child(3){transform:translateY(60px)}.story-orbs button:nth-child(2):hover{transform:translateY(25px) scale(1.04)}.story-orbs button:nth-child(3):hover{transform:translateY(55px) scale(1.04)}.page-copy h1{font-size:52px}.tower .gifts{left:3%;bottom:3%}.tower .santa-ai{right:-2%;width:57%}.santa-ai img{max-width:58%}.ai-console{width:50%;height:57%;margin-bottom:18%}}
+@media(max-width:600px){.brand strong{font-size:11px}nav button{min-width:68px;padding:0 3px;font-size:8px}nav button b{display:none}.page-copy{top:4%;left:4%}.page-copy h1{font-size:38px}.tag{font-size:13px}.story-orbs{right:2%;top:3%;gap:3px}.story-orbs button{width:64px;height:64px}.story-orbs strong{font-size:9px}.story-orbs span{font-size:13px}.gifts{gap:16px}.gift{transform:scale(.78);transform-origin:bottom}.tower .santa-ai{height:82%;width:74%}.tower .gifts{gap:8px}.ai-console{padding:8px}.coupon{min-width:220px}}
+
+/* Page 3: keep the gifts in their own left-side area and make the assistant
+   feel like a compact messaging conversation. */
+.tower .gifts{
+  left:3%;
+  bottom:7%;
+  width:38%;
+  min-height:150px;
+  gap:clamp(18px,2.5vw,38px);
+  justify-content:center;
+  align-items:flex-end;
+  z-index:8;
+}
+.tower .gift{
+  flex:0 0 auto;
+  border-radius:5px 5px 2px 2px;
+  box-shadow:0 18px 28px rgba(0,0,0,.38),inset 0 0 18px rgba(255,255,255,.12);
+  filter:saturate(1.12);
+}
+.tower .gift::before{box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+.tower .gift i{
+  border-radius:4px 4px 1px 1px;
+  box-shadow:0 5px 12px rgba(0,0,0,.25);
+}
+.tower .gift i::before,.tower .gift i::after{
+  content:"";
+  position:absolute;
+  width:30px;
+  height:20px;
+  top:-16px;
+  border:5px solid var(--gold);
+  border-radius:50% 50% 0 50%;
+  background:transparent;
+}
+.tower .gift i::before{left:-13px;transform:rotate(28deg)}
+.tower .gift i::after{right:-13px;border-radius:50% 50% 50% 0;transform:rotate(-28deg)}
+.tower .gift span{
+  bottom:-27px;
+  font-size:11px;
+  letter-spacing:.12em;
+  color:white;
+}
+.tower .santa-ai{
+  right:2%;
+  width:49%;
+  z-index:6;
+}
+.tower .santa-ai img{
+  height:76%;
+  max-width:49%;
+  margin-right:8px;
+}
+.tower .ai-console{
+  width:48%;
+  height:64%;
+  margin:0 0 10% 0;
+  padding:0;
+  overflow:hidden;
+  background:#efeae2;
+  border:0;
+  border-radius:14px;
+  box-shadow:0 18px 45px rgba(0,0,0,.38);
+  color:#202c33;
+}
+.tower .ai-title{
+  height:58px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  background:#075e54;
+  color:white;
+  border-radius:14px 14px 0 0;
+}
+.tower .ai-title .assistant-avatar{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--gold);
+  color:#073b36;
+  font:700 18px "Libre Baskerville";
+  box-shadow:none;
+}
+.tower .ai-title div{display:flex;flex-direction:column}
+.tower .ai-title strong{font:600 14px "DM Sans"}
+.tower .ai-title small{font-size:10px;color:#d7eee8}
+#aiMessages{
+  height:calc(100% - 100px);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:12px;
+  overflow-y:auto;
+  background-color:#efeae2;
+  background-image:radial-gradient(rgba(7,24,46,.08) 1px,transparent 1px);
+  background-size:18px 18px;
+  font-size:12px;
+}
+.chat-message{
+  max-width:82%;
+  width:max-content;
+  padding:8px 10px;
+  border-radius:7px;
+  line-height:1.35;
+  box-shadow:0 1px 1px rgba(0,0,0,.16);
+  word-break:break-word;
+}
+.chat-message.assistant{align-self:flex-start;background:white;border-top-left-radius:2px}
+.chat-message.user{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
+.tower #aiForm{
+  height:42px;
+  border:0;
+  background:#f0f0f0;
+  padding:5px 6px;
+  gap:5px;
+}
+.tower #aiInput{
+  border-radius:18px;
+  padding:8px 12px;
+  background:white;
+  color:#202c33;
+  outline:none;
+}
+.tower #aiForm button{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#075e54;
+  color:white;
+}
+@media(max-width:900px),(orientation:portrait){
+  .tower .gifts{width:42%;left:2%;bottom:5%;gap:14px}
+  .tower .santa-ai{width:53%;right:1%}
+  .tower .santa-ai img{max-width:43%}
+  .tower .ai-console{width:55%}
+}
+@media(max-width:600px){
+  .tower .gifts{width:44%;gap:4px;bottom:4%}
+  .tower .gift{transform:scale(.72);transform-origin:bottom}
+  .tower .santa-ai{width:66%;right:-4%}
+  .tower .santa-ai img{display:none}
+  .tower .ai-console{width:58%;height:58%;margin-bottom:13%}
+  .tower .page-copy h1{font-size:34px}
+}
+
+.tower .gift{
+  width:110px;
+  height:86px;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  animation:giftBlink 1.35s ease-in-out infinite;
+}
+.tower .gift:nth-child(2){width:110px;height:86px;background:transparent;animation-delay:.22s}
+.tower .gift:nth-child(3){width:110px;height:86px;background:transparent;animation-delay:.44s}
+.tower .gift::before,.tower .gift::after{display:none}
+.tower .gift i{
+  left:-18px;
+  right:-18px;
+  top:-34px;
+  height:125px;
+  border:0;
+  border-radius:0;
+  background:url("gift-box.png") center/contain no-repeat;
+  box-shadow:none;
+  filter:drop-shadow(0 12px 8px rgba(0,0,0,.32));
+}
+.tower .gift i::before,.tower .gift i::after{display:none}
+.tower .gift:nth-child(2) i{filter:sepia(.2) hue-rotate(90deg) saturate(1.25) drop-shadow(0 12px 8px rgba(0,0,0,.32))}
+.tower .gift:nth-child(3) i{filter:sepia(.15) hue-rotate(155deg) saturate(1.3) drop-shadow(0 12px 8px rgba(0,0,0,.32))}
+.tower .gift.open i{transform-origin:center bottom;animation:giftOpen .48s ease-out}
+.tower .gift span{bottom:-24px}
+.tower .santa-ai img{
+  height:78%;
+  max-width:45%;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 18px 20px rgba(0,0,0,.35));
+}
+@keyframes giftBlink{
+  0%,100%{filter:brightness(.92)}
+  50%{filter:brightness(1.35) drop-shadow(0 0 12px rgba(255,221,107,.85))}
+}
+@keyframes giftOpen{
+  0%{transform:scale(1) rotate(0)}
+  45%{transform:scale(.92) rotate(-7deg)}
+  100%{transform:scale(1.12) rotate(0)}
+}
+.confetti{
+  position:fixed;
+  z-index:100;
+  width:9px;
+  height:14px;
+  pointer-events:none;
+  animation:confettiFly 1.3s cubic-bezier(.12,.7,.25,1) forwards;
+}
+@keyframes confettiFly{
+  0%{transform:translate(0,0) rotate(0);opacity:1}
+  100%{transform:translate(var(--confetti-x),var(--confetti-y)) rotate(var(--confetti-r));opacity:0}
+}
+
+/* Page 1 event cards */
+.crew-grid{
+  bottom:5%;
+  gap:16px;
+  grid-template-columns:repeat(3,1fr);
+}
+.crew-card{
+  position:relative;
+  height:270px;
+  padding:0;
+  overflow:hidden;
+  background:#fff;
+  color:#07182e;
+  border:2px solid rgba(255,255,255,.82);
+  box-shadow:0 16px 32px rgba(0,0,0,.28);
+  text-align:left;
+}
+.crew-card img{
+  width:100%;
+  height:190px;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+}
+.crew-card span{
+  position:absolute;
+  left:10px;
+  top:10px;
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--gold);
+  color:#07182e;
+  font:700 15px "DM Sans";
+  box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.crew-card strong{
+  height:76px;
+  display:flex;
+  align-items:center;
+  margin:0;
+  padding:10px 12px;
+  font:700 16px/1.15 "DM Sans";
+  background:#fff;
+  color:#07182e;
+}
+.crew-card:hover{
+  border-color:var(--gold);
+  transform:translateY(-5px);
+  transition:.2s ease;
+}
+@media(max-width:900px),(orientation:portrait){
+  .crew-card{height:230px}
+  .crew-card img{height:155px}
+  .crew-card strong{height:71px;font-size:13px;padding:8px 9px}
+  .journey-map{left:2%;right:2%;top:27%;grid-template-columns:minmax(0,1.55fr) 110px minmax(150px,.75fr);gap:10px}
+  .journey-phase.past,.journey-phase.future{padding:14px 10px 10px}
+  .journey-stops li span{font-size:10px}
+  .phase-heading strong{font-size:16px}
+}
+@media(max-width:600px){
+  .crew-grid{grid-template-columns:repeat(1,1fr);bottom:2%;gap:8px}
+  .crew-card{height:190px}
+  .crew-card img{height:125px}
+  .crew-card strong{height:61px;font-size:11px}
+  .journey-map{overflow-y:auto;top:24%;bottom:2%;grid-template-columns:1fr;align-items:start}
+  .journey-line{display:none}
+  .journey-phase{height:auto;min-height:0}
+  .journey-phase.present{height:190px}
+}

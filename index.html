@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07182e" />
+    <title>Meet the Flight Crew · Flight Path · Control Tower</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+    <header>
+      <div class="brand"><strong>CHRISTMAS JOURNEY</strong><span>Discover · Celebrate · Transform</span></div>
+      <nav aria-label="Journey pages">
+        <button class="active" data-page="crew"><b>01</b> Flight crew</button>
+        <button data-page="roadmap"><b>02</b> Roadmap</button>
+        <button data-page="tower"><b>03</b> Ask the control tower</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page crew active" id="crew">
+        <div class="page-copy">
+          <p class="kicker">Discover · Celebrate</p>
+          <h1>Meet the flight crew</h1>
+        </div>
+        <div class="crew-grid">
+          <button class="crew-card" data-story="TCS Coimbatore Fitmess Champions">
+            <img src="page1-fitness.png" alt="TCS Coimbatore Fitmess Champions" />
+            <span>01</span><strong>TCS Coimbatore Fitmess Champions</strong>
+          </button>
+          <button class="crew-card" data-story="Carrom Board Doubles Tournament 2026">
+            <img src="page1-carrom.png" alt="Carrom Board Doubles Tournament 2026" />
+            <span>02</span><strong>Carrom Board Doubles Tournament 2026</strong>
+          </button>
+          <button class="crew-card" data-story="TCS Maitree's Treasure Hunt 2026 Winners">
+            <img src="page1-treasure-hunt.png" alt="TCS Maitree's Treasure Hunt 2026 Winners" />
+            <span>03</span><strong>TCS Maitree's Treasure Hunt 2026 Winners</strong>
+          </button>
+        </div>
+      </section>
+
+      <section class="page roadmap" id="roadmap">
+        <div class="page-copy">
+          <p class="kicker">Celebrate · Transform</p>
+          <h1>Flight path</h1>
+        </div>
+        <div class="journey-map" aria-label="Application support journey roadmap">
+          <div class="journey-line" aria-hidden="true"></div>
+          <section class="journey-phase past">
+            <div class="phase-heading"><span>Past</span><strong>2026 Roadmap</strong></div>
+            <ol class="journey-stops">
+              <li><b>01</b><span>Aer Lingus Application Support in Managed Application Operation</span></li>
+              <li><b>02</b><span>BA Holidays</span></li>
+              <li><b>03</b><span>SIP support platform decommission</span></li>
+              <li><b>04</b><span>Iberia App Support</span></li>
+              <li><b>05</b><span>App Support and RTO Support</span></li>
+            </ol>
+          </section>
+          <section class="journey-phase present">
+            <div class="phase-heading"><span>Present</span><strong>Now</strong></div>
+            <div class="present-marker"><i></i><b>In motion</b><small>Building momentum</small></div>
+          </section>
+          <section class="journey-phase future">
+            <div class="phase-heading"><span>Future</span><strong>2027 Roadmap</strong></div>
+            <ol class="journey-stops">
+              <li><b>06</b><span>CResT</span></li>
+              <li><b>07</b><span>Oracle Data Integrator</span></li>
+            </ol>
+          </section>
+        </div>
+      </section>
+
+      <section class="page tower" id="tower">
+        <div class="page-copy">
+          <p class="kicker">Imagine · Create · Transform</p>
+          <h1>Ask the control tower</h1>
+        </div>
+        <div class="santa-ai">
+          <img src="santa-assistant.png" alt="Santa AI assistant" />
+          <div class="ai-console">
+            <div class="ai-title"><span class="assistant-avatar">S</span><div><strong>Santa AI</strong><small>online</small></div></div>
+            <div id="aiMessages" aria-live="polite"></div>
+            <form id="aiForm">
+              <input id="aiInput" aria-label="Ask Santa" placeholder="Message Santa…" />
+              <button type="submit" aria-label="Send message">➤</button>
+            </form>
+          </div>
+        </div>
+        <div class="gifts" aria-label="Open a gift">
+          <button class="gift" data-offer="One big next step"><i></i><span>Imagine</span></button>
+          <button class="gift" data-offer="TCS capability"><i></i><span>Enable</span></button>
+          <button class="gift" data-offer="Next milestone"><i></i><span>Create</span></button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="offerDialog">
+      <button class="close" aria-label="Close">×</button>
+      <div class="coupon">YOUR CHRISTMAS<br /><strong id="offerValue">SPECIAL</strong><small id="offerName"></small></div>
+    </dialog>
+    <dialog id="storyDialog">
+      <button class="close" aria-label="Close">×</button>
+      <p class="kicker">Journey spotlight</p>
+      <h2 id="storyTitle"></h2>
+      <p>Add verified client story here.</p>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
+</html>
